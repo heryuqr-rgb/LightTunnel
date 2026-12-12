@@ -24,16 +24,19 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;27.0.12077973"
+
       - name: Fetch hev-socks5-tunnel (tun2socks core)
         run: bash scripts/fetch-hev.sh
 
       - name: Fetch Xray core (arm64)
         run: bash scripts/fetch-xray.sh
-
-      - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;27.0.12077973"
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
