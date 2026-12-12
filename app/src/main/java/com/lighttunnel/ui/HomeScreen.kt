@@ -22,6 +22,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,7 +36,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lighttunnel.core.Mode
 import com.lighttunnel.core.Profile
 import com.lighttunnel.core.TunnelState
@@ -47,9 +47,9 @@ fun HomeScreen(
     onDisconnect: () -> Unit
 ) {
     var profile by remember { mutableStateOf(initial) }
-    val running by TunnelState.running.collectAsStateWithLifecycle()
-    val status by TunnelState.status.collectAsStateWithLifecycle()
-    val logs by TunnelState.logs.collectAsStateWithLifecycle()
+    val running by TunnelState.running.collectAsState()
+    val status by TunnelState.status.collectAsState()
+    val logs by TunnelState.logs.collectAsState()
     var showLog by remember { mutableStateOf(logs.isNotEmpty()) }
 
     Column(
@@ -66,7 +66,7 @@ fun HomeScreen(
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "v1.2",
+            text = "v1.3",
             color = Color(0xFF6F819B),
             fontSize = 11.sp
         )
