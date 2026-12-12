@@ -1,0 +1,4 @@
+-keep class com.jcraft.jsch.** { *; }
+-keep class com.lighttunnel.service.Tun2Socks { *; }
+-dontwarn org.ietf.jgss.**
+-dontwarn com.jcraft.jsch.**
