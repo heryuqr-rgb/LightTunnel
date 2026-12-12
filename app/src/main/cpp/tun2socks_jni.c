@@ -3,8 +3,8 @@
 #include <hev-main.h>
 
 JNIEXPORT jint JNICALL
-Java_com_lighttunnel_service_Tun2Socks_start(JNIEnv *env, jobject thiz,
-                                             jint tun_fd, jstring config)
+Java_com_lighttunnel_service_Tun2Socks_nativeStart(JNIEnv *env, jobject thiz,
+                                                   jint tun_fd, jstring config)
 {
     const char *text;
     int result;
@@ -24,7 +24,7 @@ Java_com_lighttunnel_service_Tun2Socks_start(JNIEnv *env, jobject thiz,
 }
 
 JNIEXPORT void JNICALL
-Java_com_lighttunnel_service_Tun2Socks_stop(JNIEnv *env, jobject thiz)
+Java_com_lighttunnel_service_Tun2Socks_nativeStop(JNIEnv *env, jobject thiz)
 {
     (void) env;
     (void) thiz;

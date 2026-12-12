@@ -50,7 +50,7 @@ fun HomeScreen(
     val running by TunnelState.running.collectAsStateWithLifecycle()
     val status by TunnelState.status.collectAsStateWithLifecycle()
     val logs by TunnelState.logs.collectAsStateWithLifecycle()
-    var showLog by remember { mutableStateOf(false) }
+    var showLog by remember { mutableStateOf(logs.isNotEmpty()) }
 
     Column(
         modifier = Modifier
@@ -64,6 +64,11 @@ fun HomeScreen(
             color = MaterialTheme.colorScheme.primary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "v1.1",
+            color = Color(0xFF6F819B),
+            fontSize = 11.sp
         )
         Text(
             text = status,

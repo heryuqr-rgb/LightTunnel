@@ -19,6 +19,10 @@ object TunnelState {
         log(text)
     }
 
+    fun setLogs(lines: List<String>) {
+        logs.value = lines.takeLast(250)
+    }
+
     fun log(line: String) {
         val time = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
             .format(java.util.Date())
