@@ -66,7 +66,7 @@ fun HomeScreen(
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "v1.1",
+            text = "v1.2",
             color = Color(0xFF6F819B),
             fontSize = 11.sp
         )

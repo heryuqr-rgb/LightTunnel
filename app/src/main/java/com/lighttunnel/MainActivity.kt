@@ -14,9 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import com.lighttunnel.core.CrashGuard
 import com.lighttunnel.core.ProfileStore
-import com.lighttunnel.core.TunnelState
 import com.lighttunnel.service.TunnelController
 import com.lighttunnel.ui.HomeScreen
 
@@ -24,15 +22,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CrashGuard.install(this)
 
         val store = ProfileStore(this)
-
-        // Show the previous crash inside the log panel, so it can be copied.
-        val lastCrash = CrashGuard.last(this)
-        if (lastCrash != null) {
-            TunnelState.setLogs(lastCrash.lines())
-        }
 
         setContent {
             MaterialTheme(
