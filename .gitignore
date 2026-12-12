@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.cxx/
+app/src/main/cpp/hev-socks5-tunnel/
+app/src/main/jniLibs/
